@@ -57,10 +57,10 @@
 
     <!-- Selenium -->
     <dependency>
-        <groupId>org.seleniumhq.selenium</groupId>
-        <artifactId>selenium-java</artifactId>
-        <version>3.141.59</version>
-    </dependency>
+    	<groupId>org.seleniumhq.selenium</groupId>
+    	<artifactId>selenium-java</artifactId>
+    	<version>4.21.0</version>
+	</dependency>
 
     <!-- WebDriverManager -->
     <dependency>
@@ -68,7 +68,13 @@
         <artifactId>webdrivermanager</artifactId>
         <version>5.8.0</version>
     </dependency>
-
+	<!-- JUnit Platform Suite (needed for TestRunner) -->
+	<dependency>
+	    <groupId>org.junit.platform</groupId>
+	    <artifactId>junit-platform-suite</artifactId>
+	    <version>1.11.0</version>
+	    <scope>test</scope>
+	</dependency>
 
 	
 </dependencies>
