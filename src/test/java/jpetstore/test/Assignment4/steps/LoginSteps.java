@@ -16,13 +16,13 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import io.cucumber.java.en.Then;
-import java.util.List;
+//import java.util.List;
 
 public class LoginSteps {
 
     WebDriver driver;
 
-    @Given("I open Chrome browser")
+    @Given("I open Chrome browser for login")
     public void i_open_chrome_browser() {
     	WebDriverManager.chromedriver().setup();
     	driver = new ChromeDriver();

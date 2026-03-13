@@ -21,7 +21,7 @@ import io.cucumber.java.en.Then;
 public class RegisterSteps {
 	WebDriver driver;
 	
-    @Given("I open Chrome browser")
+    @Given("I open Chrome browser to register")
     public void i_open_chrome_browser() {
     	WebDriverManager.chromedriver().setup();
     	driver = new ChromeDriver();
@@ -40,6 +40,7 @@ public class RegisterSteps {
 				String phone, String address1, String city, String state, String zip, String country,
 				String languagePreference, String favouriteCategoryId) {
 
+		    String uniqueUsername = username +"_"+ System.currentTimeMillis();
 
 			//User Information
 		 	WebElement usernameField = driver.findElement(By.name("username"));
@@ -47,7 +48,7 @@ public class RegisterSteps {
 	        WebElement repeatPasswordField = driver.findElement(By.name("repeatedPassword"));
 
 	        usernameField.clear();
-	        usernameField.sendKeys(username);
+	        usernameField.sendKeys(uniqueUsername);
 	        passwordField.clear();
 	        passwordField.sendKeys(password);
 	        repeatPasswordField.sendKeys(password);
@@ -74,11 +75,11 @@ public class RegisterSteps {
 	        countryField.sendKeys(country);
 
 	        //Profile Information
-//	        WebElement languageDropdown = driver.findElement(By.name("account.languagePreference"));
-//	        WebElement favouriteCategoryDropdown = driver.findElement(By.name("account.favouriteCategoryId"));
-//
-//	        languageDropdown.sendKeys(languagePreference);
-//	        favouriteCategoryDropdown.sendKeys(favouriteCategoryId);
+	        WebElement languageDropdown = driver.findElement(By.name("account.languagePreference"));
+	        WebElement favouriteCategoryDropdown = driver.findElement(By.name("account.favouriteCategoryId"));
+
+	        languageDropdown.sendKeys(languagePreference);
+	        favouriteCategoryDropdown.sendKeys(favouriteCategoryId);
 	        
 		    //SUBMIT FORM
 	        driver.findElement(By.name("newAccount")).click();
@@ -117,7 +118,7 @@ public class RegisterSteps {
 	            System.out.println("Test was not successful (exception)");
 	            fail("Test interrupted!");
 	        } finally {
-	            //driver.quit();
+	            driver.quit();
 	        }
 	    }
 	}
